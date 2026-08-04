@@ -32,6 +32,16 @@ Luego entra a:
 http://localhost:8080
 ```
 
+## Demo publicada
+
+La version desplegada por SSH esta disponible en:
+
+```text
+http://147.15.94.225/
+```
+
+En el servidor se usa `bootstrap-demo.service` para servir los archivos en `8090` y una regla dinamica de Traefik para exponer la demo por HTTP en el puerto publico `80`.
+
 ## Bootstrap 5.3.8
 
 La demo usa los CDN oficiales de Bootstrap 5.3.8:
@@ -52,6 +62,7 @@ Para que la clase tambien funcione sin internet, el proyecto incluye una copia l
 ├── index.html
 ├── styles.css
 ├── script.js
+├── deploy/
 ├── vendor/bootstrap/
 └── README.md
 ```

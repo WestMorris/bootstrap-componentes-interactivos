@@ -1,0 +1,15 @@
+[Unit]
+Description=Bootstrap interactive demo static server
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/bootstrap-componentes-interactivos
+ExecStartPre=+/bin/sh -c '/usr/sbin/iptables -C INPUT -p tcp --dport 8090 -j ACCEPT || /usr/sbin/iptables -I INPUT 5 -p tcp --dport 8090 -j ACCEPT'
+ExecStart=/usr/bin/python3 -m http.server 8090 --bind 0.0.0.0 --directory /home/ubuntu/bootstrap-componentes-interactivos
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

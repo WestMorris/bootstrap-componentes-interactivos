@@ -1,0 +1,12 @@
+http:
+  routers:
+    bootstrap-demo-ip:
+      entryPoints:
+        - http
+      rule: Host(`147.15.94.225`)
+      service: bootstrap-demo
+  services:
+    bootstrap-demo:
+      loadBalancer:
+        servers:
+          - url: http://host.docker.internal:8090
