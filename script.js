@@ -4,25 +4,63 @@ const defaults = {
   card: { theme: "light", button: "success", image: true },
   nav: { theme: "light", active: "2" },
   form: { mode: "classic", validation: false },
+  feedback: { variant: "success", progress: "70", spinner: true },
   interactive: { component: "modal", tone: "primary" },
   footer: { theme: "dark", links: true }
 };
 
 const state = structuredClone(defaults);
 
-const escapeHtml = (value) =>
-  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
 const pretty = (html) => html.trim().replace(/^\n+|\n+$/g, "");
 
-const setPreview = (previewId, codeId, html) => {
-  document.getElementById(previewId).innerHTML = html;
-  document.getElementById(codeId).textContent = pretty(html);
+const cleanupBootstrapArtifacts = () => {
+  document.querySelectorAll(".modal-backdrop, .offcanvas-backdrop").forEach((element) => element.remove());
+  document.body.classList.remove("modal-open");
+  document.body.style.removeProperty("overflow");
+  document.body.style.removeProperty("padding-right");
 };
 
-const showToast = () => {
+const activateBootstrap = (root) => {
+  if (!window.bootstrap) return;
+
+  root.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((element) => {
+    bootstrap.Tooltip.getOrCreateInstance(element);
+  });
+
+  root.querySelectorAll('[data-bs-toggle="popover"]').forEach((element) => {
+    bootstrap.Popover.getOrCreateInstance(element);
+  });
+};
+
+const setPreview = (previewId, codeId, html) => {
+  const preview = document.getElementById(previewId);
+  preview.innerHTML = html;
+  document.getElementById(codeId).textContent = pretty(html);
+  activateBootstrap(preview);
+};
+
+const showCopyToast = () => {
   const toastEl = document.getElementById("copyToast");
-  bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 1700 }).show();
+  if (window.bootstrap) {
+    bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 1700 }).show();
+  }
+};
+
+const copyText = async (text) => {
+  if (navigator.clipboard) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.append(textarea);
+  textarea.select();
+  document.execCommand("copy");
+  textarea.remove();
 };
 
 const renderGrid = () => {
@@ -58,11 +96,18 @@ const renderCard = () => {
   <div class="sample-img card-img-top" role="img" aria-label="Imagen decorativa de Bootstrap"></div>` : "";
   const bodyText = theme === "dark" || theme === "success" ? "text-white-50" : "text-body-secondary";
   const html = `
-<div class="card${themed}" style="max-width: 22rem;">
+<div class="card${themed}" style="max-width: 23rem;">
 ${image}
   <div class="card-body">
-    <h5 class="card-title">Tarjeta basica</h5>
+    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+      <h5 class="card-title mb-0">Tarjeta basica</h5>
+      <span class="badge text-bg-${state.card.button}">Nuevo</span>
+    </div>
     <p class="card-text ${bodyText}">Una card organiza imagen, texto y acciones dentro de un bloque reutilizable.</p>
+    <ul class="list-group list-group-flush mb-3">
+      <li class="list-group-item px-0 bg-transparent ${bodyText}">Imagen opcional</li>
+      <li class="list-group-item px-0 bg-transparent ${bodyText}">Texto y boton</li>
+    </ul>
     <a href="#" class="btn btn-${state.card.button}">Ver ejemplo</a>
   </div>
 </div>`;
@@ -70,9 +115,9 @@ ${image}
 };
 
 const navClasses = () => {
-  if (state.nav.theme === "dark") return { nav: "navbar navbar-expand-lg bg-dark navbar-dark", button: "btn-outline-light" };
-  if (state.nav.theme === "success") return { nav: "navbar navbar-expand-lg bg-success navbar-dark", button: "btn-outline-light" };
-  return { nav: "navbar navbar-expand-lg bg-body-tertiary", button: "btn-outline-success" };
+  if (state.nav.theme === "dark") return { nav: "navbar navbar-expand-lg bg-dark navbar-dark rounded", button: "btn-outline-light" };
+  if (state.nav.theme === "success") return { nav: "navbar navbar-expand-lg bg-success navbar-dark rounded", button: "btn-outline-light" };
+  return { nav: "navbar navbar-expand-lg bg-body-tertiary rounded", button: "btn-outline-success" };
 };
 
 const renderNav = () => {
@@ -156,7 +201,18 @@ ${controls}
       <option selected>Programacion IV</option>
     </select>
   </div>
-  <div class="col-md-6 d-flex align-items-end">
+  <div class="col-md-6">
+    <label class="form-label d-block">Modalidad</label>
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" type="radio" name="demoRadio" id="demoRadio1" checked>
+      <label class="form-check-label" for="demoRadio1">Practica</label>
+    </div>
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" type="radio" name="demoRadio" id="demoRadio2">
+      <label class="form-check-label" for="demoRadio2">Teoria</label>
+    </div>
+  </div>
+  <div class="col-12">
     <div class="form-check">
       <input class="form-check-input" type="checkbox" id="demoCheck" required>
       <label class="form-check-label" for="demoCheck">Acepto practicar Bootstrap</label>
@@ -167,6 +223,57 @@ ${controls}
   </div>
 </form>`;
   setPreview("formPreview", "formCode", html);
+};
+
+const renderFeedback = () => {
+  const variant = state.feedback.variant;
+  const spinner = state.feedback.spinner ? `
+        <div class="spinner-border text-${variant}" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>` : "";
+  const html = `
+<div class="feedback-grid">
+  <div>
+    <div class="alert alert-${variant} d-flex justify-content-between align-items-center" role="alert">
+      <span>Clase lista para presentar</span>
+      <span class="badge text-bg-${variant}">Estado</span>
+    </div>
+    <div class="progress mb-3" role="progressbar" aria-label="Progreso de la clase" aria-valuenow="${state.feedback.progress}" aria-valuemin="0" aria-valuemax="100">
+      <div class="progress-bar bg-${variant}" style="width: ${state.feedback.progress}%">${state.feedback.progress}%</div>
+    </div>
+    <ul class="list-group mb-3">
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        Grid
+        <span class="badge text-bg-${variant} rounded-pill">12</span>
+      </li>
+      <li class="list-group-item">Botones, cards y formularios</li>
+      <li class="list-group-item">Componentes con JavaScript</li>
+    </ul>
+    <div class="feedback-actions">
+      <button type="button" class="btn btn-outline-${variant}" data-bs-toggle="tooltip" data-bs-title="Tooltip de Bootstrap">
+        Tooltip
+      </button>
+      <button type="button" class="btn btn-${variant}" data-bs-toggle="popover" data-bs-title="Popover" data-bs-content="Mensaje con titulo y contenido.">
+        Popover
+      </button>
+      <button type="button" class="btn btn-dark" onclick="bootstrap.Toast.getOrCreateInstance(document.getElementById('demoToast')).show()">
+        Toast
+      </button>
+    </div>
+  </div>
+  <div class="d-grid gap-3 justify-content-center">
+${spinner}
+    <div class="toast show position-static" id="demoToast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-header">
+        <strong class="me-auto">Bootstrap</strong>
+        <small>ahora</small>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+      </div>
+      <div class="toast-body">Toast visible dentro del ejemplo.</div>
+    </div>
+  </div>
+</div>`;
+  setPreview("feedbackPreview", "feedbackCode", html);
 };
 
 const interactiveTemplates = {
@@ -259,6 +366,7 @@ const interactiveTemplates = {
 };
 
 const renderInteractive = () => {
+  cleanupBootstrapArtifacts();
   const html = interactiveTemplates[state.interactive.component](state.interactive.tone);
   setPreview("interactivePreview", "interactiveCode", html);
 };
@@ -289,6 +397,7 @@ const renderAll = () => {
   renderCard();
   renderNav();
   renderForm();
+  renderFeedback();
   renderInteractive();
   renderFooter();
 };
@@ -311,6 +420,9 @@ const syncControls = () => {
   document.getElementById("paginationActive").value = state.nav.active;
   document.getElementById("formMode").value = state.form.mode;
   document.getElementById("formValidation").checked = state.form.validation;
+  document.getElementById("feedbackVariant").value = state.feedback.variant;
+  document.getElementById("progressValue").value = state.feedback.progress;
+  document.getElementById("feedbackSpinner").checked = state.feedback.spinner;
   document.getElementById("interactiveComponent").value = state.interactive.component;
   document.getElementById("interactiveTone").value = state.interactive.tone;
   document.getElementById("footerTheme").value = state.footer.theme;
@@ -333,6 +445,9 @@ document.addEventListener("input", (event) => {
   if (target.id === "paginationActive") state.nav.active = target.value;
   if (target.id === "formMode") state.form.mode = target.value;
   if (target.id === "formValidation") state.form.validation = target.checked;
+  if (target.id === "feedbackVariant") state.feedback.variant = target.value;
+  if (target.id === "progressValue") state.feedback.progress = target.value;
+  if (target.id === "feedbackSpinner") state.feedback.spinner = target.checked;
   if (target.id === "interactiveComponent") state.interactive.component = target.value;
   if (target.id === "interactiveTone") state.interactive.tone = target.value;
   if (target.id === "footerTheme") state.footer.theme = target.value;
@@ -347,8 +462,8 @@ document.addEventListener("click", async (event) => {
 
   if (copyId) {
     const text = document.getElementById(copyId).textContent;
-    await navigator.clipboard.writeText(text);
-    showToast();
+    await copyText(text);
+    showCopyToast();
   }
 
   if (resetId) {

@@ -12,6 +12,7 @@ El proyecto acompaña una presentacion de Programacion IV sobre Bootstrap. Sirve
 - Cards con imagen, texto y boton.
 - Navbar responsive, dropdown, breadcrumb y paginacion.
 - Formularios con inputs, selects, checks y validacion.
+- Componentes de feedback: alerts, badges, progress, list group, spinner, tooltip, popover y toast.
 - Componentes interactivos: modal, accordion, offcanvas, collapse y carousel.
 - Footer estructural con enlaces e informacion final.
 

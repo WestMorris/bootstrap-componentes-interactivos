@@ -10,19 +10,23 @@
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <nav class="navbar navbar-expand-lg sticky-top bg-body border-bottom">
+    <nav class="navbar navbar-expand-xl sticky-top site-nav">
       <div class="container">
-        <a class="navbar-brand fw-bold" href="#inicio">Bootstrap Aula</a>
+        <a class="navbar-brand" href="#inicio">
+          <span class="brand-mark">B5</span>
+          <span>Bootstrap Aula</span>
+        </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir navegacion">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
-          <ul class="navbar-nav ms-auto">
+          <ul class="navbar-nav nav-pills ms-auto align-items-xl-center">
             <li class="nav-item"><a class="nav-link" href="#grid">Grid</a></li>
             <li class="nav-item"><a class="nav-link" href="#botones">Botones</a></li>
             <li class="nav-item"><a class="nav-link" href="#cards">Cards</a></li>
             <li class="nav-item"><a class="nav-link" href="#navegacion">Navegacion</a></li>
             <li class="nav-item"><a class="nav-link" href="#formularios">Formularios</a></li>
+            <li class="nav-item"><a class="nav-link" href="#feedback">Feedback</a></li>
             <li class="nav-item"><a class="nav-link" href="#interactivos">Interactivos</a></li>
             <li class="nav-item"><a class="nav-link" href="#footer-demo">Footer</a></li>
           </ul>
@@ -30,29 +34,67 @@
       </div>
     </nav>
 
-    <header id="inicio" class="intro-band">
+    <header id="inicio" class="hero-band">
       <div class="container">
-        <div class="row align-items-center g-4">
-          <div class="col-lg-7">
-            <span class="badge text-bg-success mb-3">Bootstrap 5.3.8</span>
-            <h1 class="display-5 fw-bold">Clase interactiva de componentes Bootstrap</h1>
-            <p class="lead mb-4">Una pagina de practica para ver componentes reales, cambiar sus clases con controles guiados y copiar el codigo generado durante la clase.</p>
-            <div class="d-flex flex-wrap gap-2">
-              <a class="btn btn-success btn-lg" href="#botones">Explorar componentes</a>
-              <a class="btn btn-outline-dark btn-lg" href="https://getbootstrap.com/docs/5.3/getting-started/introduction/" target="_blank" rel="noreferrer">Docs oficiales</a>
+        <div class="row align-items-center g-5">
+          <div class="col-xl-6">
+            <span class="kicker">Bootstrap 5.3.8</span>
+            <h1>Laboratorio interactivo de componentes Bootstrap</h1>
+            <p class="hero-copy">Una pagina para explicar, demostrar y modificar componentes reales con controles guiados y codigo listo para copiar.</p>
+            <div class="hero-actions">
+              <a class="btn btn-success btn-lg" href="#grid">Comenzar demo</a>
+              <a class="btn btn-outline-dark btn-lg" href="https://getbootstrap.com/docs/5.3/getting-started/introduction/" target="_blank" rel="noreferrer">Documentacion</a>
+            </div>
+            <div class="hero-stats" aria-label="Resumen de la demo">
+              <div><strong>9</strong><span>secciones</span></div>
+              <div><strong>14+</strong><span>componentes</span></div>
+              <div><strong>0</strong><span>build steps</span></div>
             </div>
           </div>
-          <div class="col-lg-5">
-            <div class="install-panel">
-              <div class="d-flex justify-content-between align-items-center mb-2">
-                <strong>Instalacion por CDN</strong>
-                <span class="small text-secondary">sin build step</span>
+          <div class="col-xl-6">
+            <div class="hero-lab" aria-label="Vista previa de componentes Bootstrap">
+              <div class="hero-lab-top">
+                <span></span>
+                <span></span>
+                <span></span>
               </div>
-              <pre><code>&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
-
-&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;</code></pre>
+              <div class="hero-lab-body">
+                <div class="lab-sidebar">
+                  <span class="active"></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="lab-canvas">
+                  <div class="lab-alert">alert-success</div>
+                  <div class="lab-grid">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="lab-row">
+                    <div class="lab-card"></div>
+                    <div class="lab-code">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </div>
+                  </div>
+                  <div class="lab-progress"><span></span></div>
+                </div>
+              </div>
             </div>
           </div>
+        </div>
+
+        <div class="install-strip">
+          <div>
+            <span class="kicker small-kicker">Instalacion por CDN</span>
+            <p>CSS y bundle JS oficial. El proyecto incluye respaldo local para usarlo tambien sin internet.</p>
+          </div>
+          <pre><code>&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;</code></pre>
         </div>
       </div>
     </header>
@@ -61,23 +103,18 @@
       <section class="topic-band bg-white">
         <div class="container">
           <div class="section-heading">
-            <span class="eyebrow">Concepto</span>
-            <h2>Que es Bootstrap y para que sirve</h2>
-            <p>Bootstrap es un framework de codigo abierto basado en HTML, CSS y JavaScript. Ayuda a crear interfaces modernas, organizadas, responsivas y consistentes entre navegadores.</p>
+            <span class="section-number">00</span>
+            <div>
+              <span class="eyebrow">Concepto</span>
+              <h2>Que es Bootstrap y para que sirve</h2>
+              <p>Bootstrap es un framework de codigo abierto basado en HTML, CSS y JavaScript. Ayuda a crear interfaces modernas, organizadas, responsivas y consistentes entre navegadores.</p>
+            </div>
           </div>
-          <div class="row g-3">
-            <div class="col-md-6 col-lg-3">
-              <div class="summary-tile accent-green">Desarrollo rapido y eficiente</div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-              <div class="summary-tile accent-blue">Diseño responsivo</div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-              <div class="summary-tile accent-coral">Componentes prediseñados</div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-              <div class="summary-tile accent-violet">Compatibilidad visual</div>
-            </div>
+          <div class="summary-grid">
+            <div class="summary-tile accent-green"><span>Desarrollo rapido</span><strong>.container</strong></div>
+            <div class="summary-tile accent-blue"><span>Diseño responsivo</span><strong>.row .col</strong></div>
+            <div class="summary-tile accent-coral"><span>Componentes listos</span><strong>.btn .card</strong></div>
+            <div class="summary-tile accent-violet"><span>Interactividad</span><strong>bundle JS</strong></div>
           </div>
         </div>
       </section>
@@ -85,13 +122,20 @@
       <section id="grid" class="topic-band">
         <div class="container">
           <div class="section-heading">
-            <span class="eyebrow">Layout</span>
-            <h2>Sistema grid</h2>
-            <p>El grid divide la pagina en 12 columnas usando containers, rows y columns. Cambia la distribucion para ver como se ajusta el codigo.</p>
+            <span class="section-number">01</span>
+            <div>
+              <span class="eyebrow">Layout</span>
+              <h2>Sistema grid</h2>
+              <p>Containers, rows y columns permiten distribuir contenido en una grilla flexible de 12 columnas.</p>
+            </div>
           </div>
-          <div class="demo-layout">
-            <div class="demo-preview" id="gridPreview" aria-live="polite"></div>
-            <aside class="control-panel">
+          <div class="demo-shell">
+            <div class="preview-pane">
+              <div class="pane-label">Preview</div>
+              <div id="gridPreview" aria-live="polite"></div>
+            </div>
+            <aside class="inspector-pane">
+              <div class="pane-label">Controles</div>
               <label class="form-label" for="gridPattern">Distribucion</label>
               <select class="form-select" id="gridPattern" data-demo-control="grid">
                 <option value="3">3 columnas iguales</option>
@@ -99,8 +143,8 @@
                 <option value="4">4 columnas iguales</option>
               </select>
               <div class="action-row">
-                <button class="btn btn-sm btn-outline-secondary" type="button" data-copy="gridCode">Copiar</button>
-                <button class="btn btn-sm btn-outline-dark" type="button" data-reset="grid">Restaurar</button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-copy="gridCode">Copiar codigo</button>
+                <button class="btn btn-sm btn-light" type="button" data-reset="grid">Restaurar</button>
               </div>
               <pre class="code-box"><code id="gridCode"></code></pre>
             </aside>
@@ -111,13 +155,20 @@
       <section id="botones" class="topic-band bg-white">
         <div class="container">
           <div class="section-heading">
-            <span class="eyebrow">Componentes basicos</span>
-            <h2>Botones</h2>
-            <p>Los botones usan la clase base <code>.btn</code> y variantes como <code>.btn-primary</code>, <code>.btn-success</code> o <code>.btn-outline-danger</code>.</p>
+            <span class="section-number">02</span>
+            <div>
+              <span class="eyebrow">Componentes basicos</span>
+              <h2>Botones</h2>
+              <p>La clase base <code>.btn</code> se combina con variantes, tamaños y estilos outline.</p>
+            </div>
           </div>
-          <div class="demo-layout">
-            <div class="demo-preview center-preview" id="buttonPreview" aria-live="polite"></div>
-            <aside class="control-panel">
+          <div class="demo-shell">
+            <div class="preview-pane center-preview">
+              <div class="pane-label">Preview</div>
+              <div id="buttonPreview" aria-live="polite"></div>
+            </div>
+            <aside class="inspector-pane">
+              <div class="pane-label">Controles</div>
               <label class="form-label" for="buttonVariant">Color</label>
               <select class="form-select" id="buttonVariant" data-demo-control="button">
                 <option value="primary">Primary</option>
@@ -136,11 +187,11 @@
               </select>
               <div class="form-check form-switch mt-3">
                 <input class="form-check-input" type="checkbox" role="switch" id="buttonOutline" data-demo-control="button">
-                <label class="form-check-label" for="buttonOutline">Usar outline</label>
+                <label class="form-check-label" for="buttonOutline">Outline</label>
               </div>
               <div class="action-row">
-                <button class="btn btn-sm btn-outline-secondary" type="button" data-copy="buttonCode">Copiar</button>
-                <button class="btn btn-sm btn-outline-dark" type="button" data-reset="button">Restaurar</button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-copy="buttonCode">Copiar codigo</button>
+                <button class="btn btn-sm btn-light" type="button" data-reset="button">Restaurar</button>
               </div>
               <pre class="code-box"><code id="buttonCode"></code></pre>
             </aside>
@@ -151,13 +202,20 @@
       <section id="cards" class="topic-band">
         <div class="container">
           <div class="section-heading">
-            <span class="eyebrow">Contenido</span>
-            <h2>Cards</h2>
-            <p>Las cards agrupan imagen, texto, listas, enlaces y botones dentro de un contenedor flexible.</p>
+            <span class="section-number">03</span>
+            <div>
+              <span class="eyebrow">Contenido</span>
+              <h2>Cards</h2>
+              <p>Las cards agrupan imagen, texto, listas, enlaces y acciones dentro de un contenedor flexible.</p>
+            </div>
           </div>
-          <div class="demo-layout">
-            <div class="demo-preview" id="cardPreview" aria-live="polite"></div>
-            <aside class="control-panel">
+          <div class="demo-shell">
+            <div class="preview-pane">
+              <div class="pane-label">Preview</div>
+              <div id="cardPreview" aria-live="polite"></div>
+            </div>
+            <aside class="inspector-pane">
+              <div class="pane-label">Controles</div>
               <label class="form-label" for="cardTheme">Estilo</label>
               <select class="form-select" id="cardTheme" data-demo-control="card">
                 <option value="light">Claro</option>
@@ -174,11 +232,11 @@
               </select>
               <div class="form-check form-switch mt-3">
                 <input class="form-check-input" type="checkbox" role="switch" id="cardImage" checked data-demo-control="card">
-                <label class="form-check-label" for="cardImage">Mostrar imagen</label>
+                <label class="form-check-label" for="cardImage">Imagen superior</label>
               </div>
               <div class="action-row">
-                <button class="btn btn-sm btn-outline-secondary" type="button" data-copy="cardCode">Copiar</button>
-                <button class="btn btn-sm btn-outline-dark" type="button" data-reset="card">Restaurar</button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-copy="cardCode">Copiar codigo</button>
+                <button class="btn btn-sm btn-light" type="button" data-reset="card">Restaurar</button>
               </div>
               <pre class="code-box"><code id="cardCode"></code></pre>
             </aside>
@@ -189,13 +247,20 @@
       <section id="navegacion" class="topic-band bg-white">
         <div class="container">
           <div class="section-heading">
-            <span class="eyebrow">Navegacion</span>
-            <h2>Navbar, dropdown, breadcrumb y paginacion</h2>
-            <p>Bootstrap ofrece navegacion responsive y componentes para orientar al usuario dentro de una pagina.</p>
+            <span class="section-number">04</span>
+            <div>
+              <span class="eyebrow">Navegacion</span>
+              <h2>Navbar, dropdown, breadcrumb y paginacion</h2>
+              <p>Bootstrap ofrece navegacion responsive y piezas para orientar al usuario dentro de un flujo.</p>
+            </div>
           </div>
-          <div class="demo-layout">
-            <div class="demo-preview" id="navPreview" aria-live="polite"></div>
-            <aside class="control-panel">
+          <div class="demo-shell">
+            <div class="preview-pane">
+              <div class="pane-label">Preview</div>
+              <div id="navPreview" aria-live="polite"></div>
+            </div>
+            <aside class="inspector-pane">
+              <div class="pane-label">Controles</div>
               <label class="form-label" for="navTheme">Tema del navbar</label>
               <select class="form-select" id="navTheme" data-demo-control="nav">
                 <option value="light">Claro</option>
@@ -209,8 +274,8 @@
                 <option value="3">3</option>
               </select>
               <div class="action-row">
-                <button class="btn btn-sm btn-outline-secondary" type="button" data-copy="navCode">Copiar</button>
-                <button class="btn btn-sm btn-outline-dark" type="button" data-reset="nav">Restaurar</button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-copy="navCode">Copiar codigo</button>
+                <button class="btn btn-sm btn-light" type="button" data-reset="nav">Restaurar</button>
               </div>
               <pre class="code-box"><code id="navCode"></code></pre>
             </aside>
@@ -221,13 +286,20 @@
       <section id="formularios" class="topic-band">
         <div class="container">
           <div class="section-heading">
-            <span class="eyebrow">Forms</span>
-            <h2>Formularios</h2>
-            <p>Los formularios combinan inputs, selects, checks, radios, botones y validaciones con clases prediseñadas.</p>
+            <span class="section-number">05</span>
+            <div>
+              <span class="eyebrow">Forms</span>
+              <h2>Formularios</h2>
+              <p>Inputs, selects, checks, radios, labels flotantes y validaciones con clases prediseñadas.</p>
+            </div>
           </div>
-          <div class="demo-layout">
-            <div class="demo-preview" id="formPreview" aria-live="polite"></div>
-            <aside class="control-panel">
+          <div class="demo-shell">
+            <div class="preview-pane">
+              <div class="pane-label">Preview</div>
+              <div id="formPreview" aria-live="polite"></div>
+            </div>
+            <aside class="inspector-pane">
+              <div class="pane-label">Controles</div>
               <label class="form-label" for="formMode">Tipo de campos</label>
               <select class="form-select" id="formMode" data-demo-control="form">
                 <option value="classic">Clasico</option>
@@ -235,11 +307,11 @@
               </select>
               <div class="form-check form-switch mt-3">
                 <input class="form-check-input" type="checkbox" role="switch" id="formValidation" data-demo-control="form">
-                <label class="form-check-label" for="formValidation">Mostrar validacion</label>
+                <label class="form-check-label" for="formValidation">Validacion visible</label>
               </div>
               <div class="action-row">
-                <button class="btn btn-sm btn-outline-secondary" type="button" data-copy="formCode">Copiar</button>
-                <button class="btn btn-sm btn-outline-dark" type="button" data-reset="form">Restaurar</button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-copy="formCode">Copiar codigo</button>
+                <button class="btn btn-sm btn-light" type="button" data-reset="form">Restaurar</button>
               </div>
               <pre class="code-box"><code id="formCode"></code></pre>
             </aside>
@@ -247,16 +319,64 @@
         </div>
       </section>
 
-      <section id="interactivos" class="topic-band bg-white">
+      <section id="feedback" class="topic-band bg-white">
         <div class="container">
           <div class="section-heading">
-            <span class="eyebrow">JavaScript</span>
-            <h2>Componentes interactivos</h2>
-            <p>Modal, accordion, offcanvas, collapse y carousel dependen del bundle JavaScript de Bootstrap para cambiar de estado.</p>
+            <span class="section-number">06</span>
+            <div>
+              <span class="eyebrow">Feedback visual</span>
+              <h2>Alerts, badges, progress, list group, spinner, tooltip, popover y toast</h2>
+              <p>Estos componentes comunican estado, avance, agrupacion de datos y mensajes breves dentro de una interfaz.</p>
+            </div>
           </div>
-          <div class="demo-layout">
-            <div class="demo-preview" id="interactivePreview" aria-live="polite"></div>
-            <aside class="control-panel">
+          <div class="demo-shell">
+            <div class="preview-pane">
+              <div class="pane-label">Preview</div>
+              <div id="feedbackPreview" aria-live="polite"></div>
+            </div>
+            <aside class="inspector-pane">
+              <div class="pane-label">Controles</div>
+              <label class="form-label" for="feedbackVariant">Variante</label>
+              <select class="form-select" id="feedbackVariant" data-demo-control="feedback">
+                <option value="success">Success</option>
+                <option value="primary">Primary</option>
+                <option value="warning">Warning</option>
+                <option value="danger">Danger</option>
+                <option value="info">Info</option>
+              </select>
+              <label class="form-label mt-3" for="progressValue">Progreso</label>
+              <input class="form-range" type="range" min="20" max="100" step="10" value="70" id="progressValue" data-demo-control="feedback">
+              <div class="form-check form-switch mt-2">
+                <input class="form-check-input" type="checkbox" role="switch" id="feedbackSpinner" checked data-demo-control="feedback">
+                <label class="form-check-label" for="feedbackSpinner">Spinner</label>
+              </div>
+              <div class="action-row">
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-copy="feedbackCode">Copiar codigo</button>
+                <button class="btn btn-sm btn-light" type="button" data-reset="feedback">Restaurar</button>
+              </div>
+              <pre class="code-box"><code id="feedbackCode"></code></pre>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="interactivos" class="topic-band">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-number">07</span>
+            <div>
+              <span class="eyebrow">JavaScript</span>
+              <h2>Componentes interactivos</h2>
+              <p>Modal, accordion, offcanvas, collapse y carousel dependen del bundle JavaScript de Bootstrap para cambiar de estado.</p>
+            </div>
+          </div>
+          <div class="demo-shell">
+            <div class="preview-pane">
+              <div class="pane-label">Preview</div>
+              <div id="interactivePreview" aria-live="polite"></div>
+            </div>
+            <aside class="inspector-pane">
+              <div class="pane-label">Controles</div>
               <label class="form-label" for="interactiveComponent">Componente</label>
               <select class="form-select" id="interactiveComponent" data-demo-control="interactive">
                 <option value="modal">Modal</option>
@@ -273,8 +393,8 @@
                 <option value="danger">Danger</option>
               </select>
               <div class="action-row">
-                <button class="btn btn-sm btn-outline-secondary" type="button" data-copy="interactiveCode">Copiar</button>
-                <button class="btn btn-sm btn-outline-dark" type="button" data-reset="interactive">Restaurar</button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-copy="interactiveCode">Copiar codigo</button>
+                <button class="btn btn-sm btn-light" type="button" data-reset="interactive">Restaurar</button>
               </div>
               <pre class="code-box"><code id="interactiveCode"></code></pre>
             </aside>
@@ -282,16 +402,23 @@
         </div>
       </section>
 
-      <section id="footer-demo" class="topic-band footer-section">
+      <section id="footer-demo" class="topic-band footer-section bg-white">
         <div class="container">
           <div class="section-heading">
-            <span class="eyebrow">Estructura</span>
-            <h2>Footer</h2>
-            <p>El footer cierra el sitio con informacion de contacto, enlaces y derechos de autor. Es estructural: normalmente usa clases CSS sin comportamiento dinamico.</p>
+            <span class="section-number">08</span>
+            <div>
+              <span class="eyebrow">Estructura</span>
+              <h2>Footer</h2>
+              <p>El pie de pagina cierra el sitio con informacion de contacto, enlaces y derechos de autor.</p>
+            </div>
           </div>
-          <div class="demo-layout">
-            <div class="demo-preview" id="footerPreview" aria-live="polite"></div>
-            <aside class="control-panel">
+          <div class="demo-shell">
+            <div class="preview-pane">
+              <div class="pane-label">Preview</div>
+              <div id="footerPreview" aria-live="polite"></div>
+            </div>
+            <aside class="inspector-pane">
+              <div class="pane-label">Controles</div>
               <label class="form-label" for="footerTheme">Tema</label>
               <select class="form-select" id="footerTheme" data-demo-control="footer">
                 <option value="dark">Oscuro</option>
@@ -300,11 +427,11 @@
               </select>
               <div class="form-check form-switch mt-3">
                 <input class="form-check-input" type="checkbox" role="switch" id="footerLinks" checked data-demo-control="footer">
-                <label class="form-check-label" for="footerLinks">Mostrar enlaces</label>
+                <label class="form-check-label" for="footerLinks">Enlaces</label>
               </div>
               <div class="action-row">
-                <button class="btn btn-sm btn-outline-secondary" type="button" data-copy="footerCode">Copiar</button>
-                <button class="btn btn-sm btn-outline-dark" type="button" data-reset="footer">Restaurar</button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-copy="footerCode">Copiar codigo</button>
+                <button class="btn btn-sm btn-light" type="button" data-reset="footer">Restaurar</button>
               </div>
               <pre class="code-box"><code id="footerCode"></code></pre>
             </aside>
@@ -322,7 +449,7 @@
       </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" onerror="var script=document.createElement('script');script.src='vendor/bootstrap/bootstrap.bundle.min.js';document.head.appendChild(script);"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" onerror="this.onerror=null;this.src='vendor/bootstrap/bootstrap.bundle.min.js';"></script>
     <script src="script.js"></script>
   </body>
 </html>
